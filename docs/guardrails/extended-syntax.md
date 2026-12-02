@@ -21,7 +21,7 @@ See [Modules](./modules#yaml-frontmatter) for details on the frontmatter fields 
 
 ## Comments
 
-Lines starting with `>` are ignored when rendering software code.
+Lines starting with `>` are ignored when regenerating software code.
 
 ```plain
 > This is an example of a comment in ***plain
@@ -44,7 +44,7 @@ Here's an example of a linked resource (see Task manager example application for
   are provided in the file [task_modal_specification.yaml](task_modal_specification.yaml).
 ```
 
-If you include a link using the markdown syntax, the linked resource will be passed along with the ∗∗∗plain specification to the renderer.
+If you include a link using the markdown syntax, the linked resource will be passed along with the ∗∗∗plain specification to the agent or regeneration engine.
 
 **Important Notes:**
 - Only links to files in the same folder (and its subfolders) as the ∗∗∗plain specification are supported. Links to external resources are not supported.

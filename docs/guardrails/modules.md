@@ -11,7 +11,7 @@ A `.plain` file is one **module**: an optional YAML frontmatter between `---` ma
 
 There are three kinds of modules:
 
-- A **root module** lives at the repository root and carries behavior: it contains `***functional specs***`. To be renderable, a root module needs at least one functional spec plus the implementation reqs to build it — its own or from an `import`ed module (implementation reqs are not inherited through `requires`). A frontmatter-only file is a valid scaffold, but it cannot be rendered until a functional spec is added.
+- A **root module** lives at the repository root and carries behavior: it contains `***functional specs***`. To be regenerated, a root module needs at least one functional spec plus the implementation reqs to build it — its own or from an `import`ed module (implementation reqs are not inherited through `requires`). A frontmatter-only file is a valid scaffold, but it cannot be regenerated until a functional spec is added.
 - A **requires module** is a root module that is used by another root module via the `requires` directive.
 - An **import module** provides shared content that other modules pull in via `import`: it contains only `***definitions***`, `***implementation reqs***`, and/or `***test reqs***` — never `***functional specs***` and never a `requires` directive.
 

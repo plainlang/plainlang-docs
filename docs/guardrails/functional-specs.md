@@ -12,7 +12,7 @@ The `***functional specs***` section describes what are the functionalities of t
 - Use defined concepts (`:ConceptName:`) to maintain consistency
 - Keep functional specs clear and testable
 - Functional specs can reference external specification files
-- Functional specs are rendered incrementally one by one. Consequently earlier functional specs cannot reference later functional specs.
+- Functional specs are regenerated incrementally one by one. Consequently earlier functional specs cannot reference later functional specs.
 - Each functional spec must be [limited in complexity](#complexity-limit)
 - The test scenarios of a functionality live in its [test plain file](./test-scenarios), never in this section
 
@@ -46,7 +46,7 @@ Each functional spec must be limited in complexity. For example, for the functio
 :App: is a task manager application.
 ```
 
-the renderer of ***plain source to software code should respond with
+the agent or regeneration engine should respond with
 
 ```
 Functional spec too complex!

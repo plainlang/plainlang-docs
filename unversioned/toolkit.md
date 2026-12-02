@@ -9,7 +9,7 @@ sidebar_position: 30
 | | What it does |
 | --- | --- |
 | [plain&#8209;forge](https://github.com/plainlang/plain-forge) | If you write your specifications together with a coding agent, [plain-forge](https://github.com/plainlang/plain-forge) installs the skills and rules the agent needs to produce ∗∗∗plain specs and to keep them accurate as the software evolves. |
-| [pyro](https://github.com/plainlang/pyro) | The renderer, packaged as an agent skill. Lets the coding agent regenerate the implementation and its conformance tests from the specs on its own. |
+| [pyro](https://github.com/plainlang/pyro) | The regeneration agent, packaged as an agent skill. Lets the coding agent regenerate the implementation and its conformance tests from the specs on its own. |
 | [plyn](https://marketplace.visualstudio.com/items?itemName=Codeplain.plyn) | If you're using Visual Studio Code or Cursor IDE, we also recommend installing ∗∗∗plain language extension. |
 
 
