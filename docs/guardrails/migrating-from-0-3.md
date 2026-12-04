@@ -15,7 +15,7 @@ The [0.3 documentation](/docs/0.3/) stays available.
 |---|---|
 | A functional spec is a `- ` bullet, named by its position (`2.3`) | A functional spec is a `# func-id` heading, named by its func-id |
 | Acceptance tests are a nested `***acceptance tests***` subsection | Scenarios live in a [test plain file](./test-scenarios), one per functionality |
-| The conformance tests are invented during regeneration | The generated tests implement the scenarios of the test plain file, and nothing else |
+| The conformance tests are generated during regeneration | The generated tests implement the scenarios of the test plain file, and nothing else |
 | `--render-range` and `--render-from` take positions | They take func-ids |
 
 ## Steps

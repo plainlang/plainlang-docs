@@ -28,4 +28,4 @@ A guardrail is a rule that limits what a specification can say, so that what it 
 - [Standard Template Library](https://github.com/Codeplain-ai/codeplain/tree/main/standard_template_library)
 - [Example specifications](https://github.com/Codeplain-ai/plainlang-examples)
 - [plain-forge](https://github.com/plainlang/plain-forge) - toolkit for writing and maintaining ∗∗∗plain specifications inside a coding agent
-- [pyro](https://github.com/plainlang/pyro) - open-source agent that regenerates working, tested code from ∗∗∗plain specifications
+- [pyro](https://github.com/plainlang/pyro) - open-source agent toolkit that regenerates working, tested code from ∗∗∗plain specifications

@@ -33,7 +33,7 @@ There are four types of specification sections:
 - `***test reqs***`
 - `***functional specs***`
 
-Each section appears at most once per file, and all sections are optional — which ones are allowed depends on the [module kind](./modules#module-kinds). To be regenerated, a module needs at least one functional spec plus the implementation reqs to build it — its own or imported from another module.
+Each section appears at most once per file, and all sections are optional — which ones are allowed depends on the [module kind](./modules#module-kinds). In order to be used as input to regeneration, a module needs at least one functional spec plus the implementation reqs to build it — its own or imported from another module.
 
 Write sections in the canonical order given above. Definitions come first because every concept must be defined before it is referenced. Functional specs come last because they are regenerated incrementally.
 
@@ -94,7 +94,7 @@ See [Test Reqs](./test-reqs) for more information.
 
 ## Functional Specs
 
-The `***functional specs***` specification provides a description of functionality that should be regenerated as software code. Each functionality starts with a `# func-id` heading, followed by its description in natural language.
+The `***functional specs***` specification provides a description of functionality that should be regenerated. Each functionality starts with a `# func-id` heading, followed by its description in natural language.
 
 Here's an example of a simple description of the functionality of the "hello, world" application.
 
