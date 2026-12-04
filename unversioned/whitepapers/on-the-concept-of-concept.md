@@ -39,11 +39,11 @@ Let’s now imagine that a developer using \*\*\*plain writes the following spec
 Write a task manager app.
 ```
 
-When used to generate software code, the \*\*\*plain renderer will most likely interpret this specification as follows:
+When used to generate software code, this specification will most likely be interpreted as follows:
 
 *“Write a task manager app for an individual user that organizes concrete to-do items. Tasks should have priorities, deadlines, and a clear done/not-done state.”*
 
-But the \*\*\*plain renderer is using large language models (LLMs) on the backend which are probabilistic in nature. It is therefore entirely possible that an LLM will understand the instruction in one of the following alternative ways:
+But regeneration uses large language models (LLMs), which are probabilistic in nature. It is therefore entirely possible that an LLM will understand the instruction in one of the following alternative ways:
 
 *“Write a task manager app that treats tasks as responsibilities assigned to people or roles. Tasks may be ongoing areas of accountability rather than single actions.”*
 
@@ -57,7 +57,7 @@ How this kind of concentrated ambiguity is handled depends on who \- or what \- 
 
 A human developer, when given such a specification, would immediately recognize that they have never been given a similar specification before and that multiple interpretations are possible. Social norms, professional expectations, and fear of misunderstanding would strongly bias them toward the most conventional meaning \- or prompt them to ask for clarification.
 
-\*\*\*plain renderer does not possess access to social, organizational, or professional norms and memories used by humans to resolve ambiguity in such situations. If a specification admits multiple valid interpretations, the underlying large language model has no basis for determining which interpretation is intended beyond statistical inference over training data and prompt context. Consequently, unless meanings are made explicit, multiple interpretations remain viable, and the generated output may reflect any of them.
+The agent or regeneration engine does not possess access to social, organizational, or professional norms and memories used by humans to resolve ambiguity in such situations. If a specification admits multiple valid interpretations, the underlying large language model has no basis for determining which interpretation is intended beyond statistical inference over training data and prompt context. Consequently, unless meanings are made explicit, multiple interpretations remain viable, and the generated output may reflect any of them.
 
 If ambiguity in natural language is unavoidable, then specifications need a way to make meaning explicit once and reuse it consistently to function as a reliable source of truth.
 
@@ -94,7 +94,7 @@ Applied to our example, this approach would look like the following:
 Write an app for managing **Tasks**.
 ```
 
-When reviewing the specification, the developer may then notice that the word “*app*” is another term whose meaning is not yet explicit and could therefore be misinterpreted. For example, the \*\*\*plain renderer might assume that the developer intends a web or mobile application, while the developer is actually aiming for a console application written in Python. To avoid this ambiguity, the developer can make the intended meaning explicit by providing a definition:
+When reviewing the specification, the developer may then notice that the word “*app*” is another term whose meaning is not yet explicit and could therefore be misinterpreted. For example, the agent or regeneration engine might assume that the developer intends a web or mobile application, while the developer is actually aiming for a console application written in Python. To avoid this ambiguity, the developer can make the intended meaning explicit by providing a definition:
 
 ```plainlang
 - **App** is a Python console application.
@@ -201,7 +201,7 @@ In larger specifications, it would be easy to miss that a concept has already be
 
 \*\*\*plain supports modular specification structure[^4]. As a result, a concept definition is not necessarily visible in all parts of the specification, but only in the parts where it is explicitly defined or imported.
 
-Despite this limited visibility, \*\*\*plain requires that each concept name be globally unique across the entire specification as seen by the renderer after resolving imports.
+Despite this limited visibility, \*\*\*plain requires that each concept name be globally unique across the entire specification after imports are resolved.
 
 The motivation for this rule is to help with comprehension. Once a reader encounters a concept name and associates it with a particular meaning, there is no reliable mechanism for “forgetting” that association when the same name is later reused with a different meaning. Allowing the same concept name to denote different ideas in different modules would therefore create persistent confusion, even if those modules are technically separate.
 
@@ -236,7 +236,7 @@ This choice follows directly from \*\*\*plain’s overarching goal of making mea
 
 Case sensitivity ensures that any change to the spelling or casing of a concept name is treated as a change in meaning. If a developer writes :Task: in one place and :task: in another, \*\*\*plain does not attempt to guess whether this was intentional. Instead, it treats the difference as semantically significant and allows tools to flag it as a potential error. This shifts ambiguity from silent interpretation to explicit detection.
 
-Case sensitivity does introduce the possibility of accidental variation, particularly during editing. \*\*\*plain intentionally addresses this risk through tooling rather than language semantics. Editors, linters, and renderers are expected to assist developers by highlighting unknown concepts, suggesting canonical casing, and flagging near-miss variants. In doing so, \*\*\*plain preserves precision at the language level while relying on tools to support usability.
+Case sensitivity does introduce the possibility of accidental variation, particularly during editing. \*\*\*plain intentionally addresses this risk through tooling rather than language semantics. Editors, linters, agents, and regeneration engines are expected to assist developers by highlighting unknown concepts, suggesting canonical casing, and flagging near-miss variants. In doing so, \*\*\*plain preserves precision at the language level while relying on tools to support usability.
 
 By making case sensitivity a rule rather than a convention, \*\*\*plain reinforces the idea that concept names are not merely stylistic labels but explicit commitments to meaning. A difference in name \- however small \- is treated as a difference in concept, and therefore demands explicit intent.
 
@@ -264,14 +264,14 @@ By enforcing stability of meaning through use, this rule ensures that concepts f
 
 ## Summary
 
-Natural language is inherently ambiguous, and that ambiguity does not disappear when specifications are used as input for automatic code generation. Certain words in a specification play a disproportionate role in shaping interpretation, and when their meaning is left implicit, even a capable renderer may adopt a plausible but unintended interpretation of the specification.
+Natural language is inherently ambiguous, and that ambiguity does not disappear when specifications are used as input for automatic code generation. Certain words in a specification play a disproportionate role in shaping interpretation, and when their meaning is left implicit, even a capable agent or regeneration engine may adopt a plausible but unintended interpretation of the specification.
 
 By introducing the :Concept: notation, \*\*\*plain makes decisions about the meaning of key terms explicit in the specification rather than leaving them to be inferred during code generation, where such inferences are implicit, hard to inspect, and difficult to correct. What began as an ambiguous word like “*task*” becomes, through :Concept:, a stable unit of meaning.
 
 The :Concept: notation and its accompanying rules provide a disciplined way to define, reuse, and validate such concepts without turning specifications into formal ontologies or rigid schemas. Where precision is required, they strengthen specifications by making key meanings explicit and stable, while allowing natural language to remain expressive elsewhere.
 
 [^1]: See the blog post [Beyond Vibe Coding](https://blog.codeplain.ai/p/beyond-vibe-coding) for background.
-[^2]: Readers familiar with Domain-Driven Design may notice a resemblance between concepts in \*\*\*plain and the Ubiquitous Language. This resemblance is not accidental. Both approaches are motivated by the same underlying problem: the ambiguity of natural language. The difference lies not in the problem they address, but in where ambiguity arises and how it can be resolved. Ubiquitous Language assumes that ambiguity can be detected, discussed, and repaired through interaction between developers and domain experts. :Concept: notation, on the other hand, improves how intent is communicated to the \*\*\*plain renderer by making fewer things guessable and more things explicit.
+[^2]: Readers familiar with Domain-Driven Design may notice a resemblance between concepts in \*\*\*plain and the Ubiquitous Language. This resemblance is not accidental. Both approaches are motivated by the same underlying problem: the ambiguity of natural language. The difference lies not in the problem they address, but in where ambiguity arises and how it can be resolved. Ubiquitous Language assumes that ambiguity can be detected, discussed, and repaired through interaction between developers and domain experts. :Concept: notation, on the other hand, improves how intent is communicated to the agent or regeneration engine by making fewer things guessable and more things explicit.
 [^3]: The other sections are *technical specs*, *test specs*, and *functional specs*. More information about these sections will be provided in a follow up whitepaper.
 [^4]: The details of the support for modular specification structure in \*\*\*plain will be provided in a follow up whitepaper.
 [^5]: Ludwig Wittgenstein, Philosophical Investigations

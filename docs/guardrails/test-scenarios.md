@@ -5,13 +5,13 @@ title: Test Scenarios
 
 # Test Scenarios
 
-The test scenarios of one functionality live in a **test plain file** of their own. The renderer generates the conformance tests and the acceptance tests from these scenarios and from nothing else. It never invents a test. A functionality is considered regenerated only when all of its test scenarios pass.
+The test scenarios of one functionality live in a **test plain file** of their own. The conformance tests and the acceptance tests are generated from these scenarios and from nothing else. No test is invented. A functionality is considered regenerated only when all of its test scenarios pass.
 
 **Key Points:**
 - One test plain file holds the scenarios of one functionality
 - `***conformance tests***` holds the core tests of the functionality, `***acceptance tests***` the edge cases
 - Each scenario is a `# scenario-id` heading followed by free text
-- The renderer generates one test per scenario and labels that test with the scenario-id
+- One test is generated per scenario, and that test is labeled with the scenario-id
 - Scenarios describe observable behavior. They never name a function, a class or a file of the implementation.
 
 ## The Test Plain File
@@ -27,7 +27,7 @@ The frontmatter has exactly two fields. Together they bind the file to one funct
 
 A test plain file has none of the sections of a specification file: no `***definitions***`, no `***implementation reqs***`, no `***test reqs***` and no `***functional specs***`.
 
-By convention a test plain file lives at `tests/<module>/<func-id>.plain`, with `tests/` next to the specification file. The location and the file name are convention only — the renderer binds a test plain file by its frontmatter, not by its path. It reads test plain files from the folders named by the `tests-folder` key of `config.yaml`, and from `tests` next to the specification file when that key is not set.
+By convention a test plain file lives at `tests/<module>/<func-id>.plain`, with `tests/` next to the specification file. The location and the file name are convention only — a test plain file is bound by its frontmatter, not by its path. Test plain files are read from the folders named by the `tests-folder` key of `config.yaml`, and from `tests` next to the specification file when that key is not set.
 
 ## Syntax
 
@@ -58,9 +58,9 @@ The `***conformance tests***` section holds the core tests of the functionality:
 
 ## Acceptance Scenarios
 
-The `***acceptance tests***` section holds the edge cases of the functionality — invalid parameters, wrong or missing authentication, missing data — and what is learned from running the software in production. An acceptance scenario is rendered after the conformance tests of its functionality pass.
+The `***acceptance tests***` section holds the edge cases of the functionality — invalid parameters, wrong or missing authentication, missing data — and what is learned from running the software in production. The test of an acceptance scenario is generated after the conformance tests of its functionality pass.
 
-A scenario may use functionalities rendered before the one it is bound to, for its setup or as the steps of a longer path. Such a scenario belongs to the last functionality it exercises. The kind of check decides the section, not the number of functionalities the scenario touches.
+A scenario may use functionalities regenerated before the one it is bound to, for its setup or as the steps of a longer path. Such a scenario belongs to the last functionality it exercises. The kind of check decides the section, not the number of functionalities the scenario touches.
 
 ## Empty Sections
 
@@ -78,7 +78,7 @@ func_id: display-hello-world
 ***acceptance tests***
 ```
 
-The renderer generates no conformance tests for such a functionality and runs none, and it warns. The comment `> add conformance test scenarios here` marks the work that is still to do.
+No conformance tests are generated or run for such a functionality, and a warning is shown. The comment `> add conformance test scenarios here` marks the work that is still to do.
 
 ## Example
 
