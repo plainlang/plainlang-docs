@@ -75,17 +75,17 @@ const config: Config = {
           editUrl: 'https://github.com/plainlang/plainlang-docs/edit/main/',
           // Edit links on frozen versions point at the live docs, not the snapshot.
           editCurrentVersion: true,
-          // Language versioning. `docs/` is the "current" version, 0.4, and is
-          // served at /docs/. The frozen 0.3 snapshot lives in
-          // `versioned_docs/` and is served at /docs/0.3/. To freeze 0.4 when
-          // work on the next version starts:
-          // `yarn docusaurus docs:version 0.4` (see README.md).
+          // Language versioning. `docs/` is the "current" version, 0.5, and is
+          // served at /docs/. Frozen past versions live in `versioned_docs/`
+          // and are served at /docs/<version>/. To freeze 0.5 when work on
+          // the next version starts:
+          // `yarn docusaurus docs:version 0.5` (see README.md).
           lastVersion: 'current',
           versions: {
             current: {
-              label: '0.4',
+              label: '0.5',
               path: '',
-              // Show "Version: 0.4" on doc pages.
+              // Show "Version: 0.5" on doc pages.
               badge: true,
             },
           },
