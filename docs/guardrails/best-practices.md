@@ -20,7 +20,7 @@ Here's `task-manager.plain`, the specification of a task manager application.
 ```plain
 ---
 description: "Task Manager Application"
-import:
+imports:
   - python-console-app-template
 ---
 

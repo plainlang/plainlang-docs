@@ -13,6 +13,9 @@ This page defines key terms used in ∗∗∗plain and serves as a quick referen
 <span id="acceptance-test"></span>
 **Acceptance test** is generated test code that implements one acceptance scenario. It is generated after the conformance tests of its functionality pass.
 
+<span id="base-module"></span>
+**Base module** is a root module that another root module builds on. It is listed in the `base:` section of that module's frontmatter and is regenerated before it. A base module contains functional specs and can make its concepts visible to the modules built on it with `exported_concepts:`. See [Modules](./modules#base-section).
+
 <span id="concept"></span>
 **Concept** is a domain entity, artifact, or shared reference that other requirements can point to. In ∗∗∗plain the concepts should be expressed using [:Concept: notation](./definitions/concept-notation).
 
@@ -36,6 +39,9 @@ This page defines key terms used in ∗∗∗plain and serves as a quick referen
 
 <span id="implementation-reqs"></span>
 **Implementation reqs** describe how the software should be implemented or constrained. These are non-functional requirements and implementation constraints such as language, framework, file naming, architecture, or coding rules.
+
+<span id="import-module"></span>
+**Import module** is a module that provides shared definitions, implementation reqs, and test reqs to other modules. It is listed in the `imports:` section of their frontmatter. An import module never contains functional specs or a `base:` section, and with `required_concepts:` it can require the modules that import it to define some concepts. See [Modules](./modules#imports-section).
 
 <span id="regeneration"></span>
 <span id="renderer"></span>
