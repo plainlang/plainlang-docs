@@ -44,9 +44,16 @@ Here's an example of a linked resource (see Task manager example application for
   are provided in the file [task_modal_specification.yaml](task_modal_specification.yaml).
 ```
 
+A linked resource can also be an image, such as a mockup of the user interface:
+
+```
+- :User: should be able to add :Task:. The layout of the dialog is shown
+  in [task_modal_mockup.png](task_modal_mockup.png).
+```
+
 If you include a link using the markdown syntax, the linked resource will be passed along with the ∗∗∗plain specification to the agent or regeneration engine.
 
 **Important Notes:**
 - Only links to files in the same folder (and its subfolders) as the ∗∗∗plain specification are supported. Links to external resources are not supported.
 - File paths are resolved relative to the location of the ∗∗∗plain specification file.
-- All types are supported, except binary files.
+- Text files of all types are supported. Images are supported in the PNG (`.png`) and JPEG (`.jpg`, `.jpeg`) formats. Other binary files are not supported.
