@@ -11,9 +11,9 @@ A `.plain` file is one **module**: an optional YAML frontmatter between `---` ma
 
 There are three kinds of modules:
 
-- A **root module** lives at the repository root and carries behavior: it contains `***functional specs***`. To be regenerated, a root module needs at least one functional spec plus the implementation reqs to build it — its own or from an `import`ed module (implementation reqs are not inherited through `requires`). A frontmatter-only file is a valid scaffold, but it cannot be regenerated until a functional spec is added.
-- A **requires module** is a root module that is used by another root module via the `requires` directive.
-- An **import module** provides shared content that other modules pull in via `import`: it contains only `***definitions***`, `***implementation reqs***`, and/or `***test reqs***` — never `***functional specs***` and never a `requires` directive.
+- A **root module** lives at the repository root and carries behavior: it contains `***functional specs***`. To be regenerated, a root module needs at least one functional spec plus the implementation reqs to build it — its own or from an import module listed under `imports` (implementation reqs are not inherited through `base`). A frontmatter-only file is a valid scaffold, but it cannot be regenerated until a functional spec is added.
+- A **base module** is a root module that another root module builds on via the `base` directive.
+- An **import module** provides shared content that other modules pull in via `imports`: it contains only `***definitions***`, `***implementation reqs***`, and/or `***test reqs***` — never `***functional specs***` and never a `base` directive.
 
 A fourth kind of `.plain` file is not a module. A **test plain file** holds the [test scenarios](./test-scenarios) of one functionality of a root module. Its frontmatter fields `module` and `func_id` bind it to that functionality, and it has none of the sections above. By convention it lives at `tests/<module>/<func-id>.plain`, with `tests/` next to the root module.
 
@@ -24,12 +24,12 @@ The frontmatter is enclosed between `---` markers and can contain:
 ```yaml
 ---
 description: "Optional description of this specification"
-import:
+imports:
   - module-name-1
   - module-name-2
-requires:
-  - dependency-module-1
-  - dependency-module-2
+base:
+  - base-module-1
+  - base-module-2
 exported_concepts:
   - :SharedConcept:
 required_concepts:
@@ -40,18 +40,18 @@ required_concepts:
 | Field | Purpose |
 |---|---|
 | `description` | One-line summary of the module; recommended on every module |
-| `import` | Pull definitions, implementation reqs, and test reqs from import modules |
-| `requires` | Attach the module to the build chain of another root module |
-| `exported_concepts` | Declare which of this module's concepts are visible to modules that `require` it |
+| `imports` | Pull definitions, implementation reqs, and test reqs from import modules |
+| `base` | Build the module on top of base modules, other root modules that are regenerated first |
+| `exported_concepts` | Declare which of this module's concepts are visible to modules that use it as a `base` |
 | `required_concepts` | Declare concepts an import module expects the importing module to define |
 
-### `import` Section
+### `imports` Section
 
-The `import:` section is used to include definitions, implementation requirements, and test requirements from other modules or templates. Imported modules should **not** contain functional specifications - they only provide reusable definitions and constraints.
+The `imports:` section is used to include definitions, implementation requirements, and test requirements from other modules or templates. Imported modules should **not** contain functional specifications - they only provide reusable definitions and constraints.
 
 **Example:**
 ```yaml
-import:
+imports:
   - typescript-react-app-template
 ```
 
@@ -60,18 +60,18 @@ Common use cases:
 - Importing shared concept definitions
 - Importing implementation and testing conventions
 
-### `requires` Section
+### `base` Section
 
-The `requires:` section specifies dependencies on other modules that must be built before this specification. Unlike `import:`, required modules can contain functional specifications and represent complete software modules.
+The `base:` section lists the base modules of this specification: other root modules that must be built before it. Unlike import modules, base modules can contain functional specifications and represent complete software modules.
 
 **Example:**
 ```yaml
-requires:
+base:
   - authentication-module
   - database-layer
 ```
 
-Use `requires:` when your specification depends on functionality implemented in other modules that need to be generated first.
+Use `base:` when your specification depends on functionality implemented in other modules that need to be generated first.
 
 ### `exported_concepts` Section
 
@@ -81,7 +81,7 @@ This is useful because concepts in ∗∗∗plain must be defined before they ar
 
 **Example:**
 ```yaml
-requires:
+base:
   - authentication-module
   - database-layer
 exported_concepts:

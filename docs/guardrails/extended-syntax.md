@@ -7,12 +7,12 @@ title: Extended syntax
 
 ## YAML Frontmatter
 
-The frontmatter is enclosed between `---` markers and can contain the `description`, `import`, `requires`, `exported_concepts`, and `required_concepts` fields.
+The frontmatter is enclosed between `---` markers and can contain the `description`, `imports`, `base`, `exported_concepts`, and `required_concepts` fields.
 
 ```yaml
 ---
 description: "Optional description of this specification"
-import:
+imports:
   - module-name-1
 ---
 ```
@@ -31,7 +31,7 @@ Lines starting with `>` are ignored when regenerating software code.
 
 ∗∗∗plain specifications are processed with [Liquid](https://shopify.github.io/liquid/), an open-source template language created by Shopify, so the full Liquid syntax is available in your specifications.
 
-Note that templates are expanded textually before the specification is interpreted — unlike `import`, which includes another module semantically (see [Modules](./modules)).
+Note that templates are expanded textually before the specification is interpreted — unlike `imports`, which includes another module semantically (see [Modules](./modules)).
 
 ## Linked Resources
 
