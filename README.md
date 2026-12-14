@@ -38,24 +38,24 @@ This command generates static content into the `build` directory and can be serv
 
 The version number is the version of the ***plain language, not of plain-forge or pyro.
 
-There are two versions. **0.4** is the `current` version in `docs/` and is served at `/docs/`.
-**0.3** is frozen in `versioned_docs/version-0.3/` and is served at `/docs/0.3/`. The navbar shows
-the label from the `versions.current` entry in `docusaurus.config.ts`.
+**0.5** is the `current` version in `docs/` and is served at `/docs/`. Past versions are frozen in
+`versioned_docs/version-<version>/` and are served at `/docs/<version>/`; `versions.json` lists
+them. The navbar shows the label from the `versions.current` entry in `docusaurus.config.ts`.
 
 ### Cutting a new version
 
-When work on the next language version (say 0.5) starts and the 0.4 docs must stay reachable:
+When work on the next language version (say 0.6) starts and the 0.5 docs must stay reachable:
 
 ```bash
-yarn docusaurus docs:version 0.4
+yarn docusaurus docs:version 0.5
 ```
 
-This copies `docs/` into `versioned_docs/version-0.4/`, the sidebar into `versioned_sidebars/`, and
+This copies `docs/` into `versioned_docs/version-0.5/`, the sidebar into `versioned_sidebars/`, and
 records the version in `versions.json`. From then on `docs/` holds the next version. In
-`docusaurus.config.ts`, change the `versions.current` label to `0.5`.
+`docusaurus.config.ts`, change the `versions.current` label to `0.6`.
 
-To serve the next version separately while it is still in progress, set `lastVersion: '0.4'` and
-`versions.current` to `{label: '0.5', path: 'next'}`. `/docs/` then keeps serving 0.4 and the
+To serve the next version separately while it is still in progress, set `lastVersion: '0.5'` and
+`versions.current` to `{label: '0.6', path: 'next'}`. `/docs/` then keeps serving 0.5 and the
 in-progress docs are at `/docs/next/` with an "unreleased" banner.
 
 Keep the number of retained versions small; each one adds build time and has to be maintained
