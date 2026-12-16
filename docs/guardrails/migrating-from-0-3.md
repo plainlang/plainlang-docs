@@ -34,7 +34,7 @@ The [0.3 documentation](/docs/0.3/) stays available.
 
 7. **Run `plain-healthcheck`.** It reports a functionality without a test plain file, a test plain file bound to a functionality that does not exist, and a duplicate func-id or scenario-id.
 
-8. **Write the missing conformance scenarios.** In 0.3 the conformance tests were invented during regeneration, so most functionalities have none written down. A functionality with an empty test plain file is regenerated, but no conformance test is generated or run for it. The `add-test-scenarios` skill of plain-forge writes the scenarios together with you.
+8. **Write the missing conformance scenarios.** In 0.3 the conformance tests were invented during regeneration, so most functionalities have none written down. A functionality with an empty test plain file is regenerated, but no conformance test is generated or run for it. The `add-test-scenarios` skill of [rs-toolkit](/toolkit) writes the scenarios together with you.
 
 ## Before and After
 
