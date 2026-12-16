@@ -41,7 +41,7 @@ required_concepts:
 |---|---|
 | `description` | One-line summary of the module; recommended on every module |
 | `imports` | Pull definitions, implementation reqs, and test reqs from import modules |
-| `base` | Build the module on top of base modules, other root modules that are regenerated first |
+| `base` | Build the module on top of base modules, that is, other root modules that are regenerated first |
 | `exported_concepts` | Declare which of this module's concepts are visible to modules that use it as a `base` |
 | `required_concepts` | Declare concepts an import module expects the importing module to define |
 
