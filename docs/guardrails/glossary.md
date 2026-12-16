@@ -14,7 +14,7 @@ This page defines key terms used in ∗∗∗plain and serves as a quick referen
 **Acceptance test** is generated test code that implements one acceptance scenario. It is generated after the conformance tests of its functionality pass.
 
 <span id="base-module"></span>
-**Base module** is a root module that another root module builds on. It is listed in the `base:` section of that module's frontmatter and is regenerated before it. A base module contains functional specs and can make its concepts visible to the modules built on it with `exported_concepts:`. See [Modules](./modules#base-section).
+**Base module** is a root module that another root module builds on. The base modules of a root module are listed in the `base:` section of its frontmatter and get regenerated before it. A base module contains functional specs and can make its concepts visible to the modules built on it with `exported_concepts:`. See [Modules](./modules#base-section).
 
 <span id="concept"></span>
 **Concept** is a domain entity, artifact, or shared reference that other requirements can point to. In ∗∗∗plain the concepts should be expressed using [:Concept: notation](./definitions/concept-notation).
