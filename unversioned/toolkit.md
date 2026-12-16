@@ -8,8 +8,8 @@ sidebar_position: 30
 
 [rs-toolkit](https://github.com/plainlang/rs-toolkit) (regenerative software toolkit) brings [regenerative software](/regenerative-software) to your coding agent. It is a set of skills that give the agent two core abilities:
 
-- **`/capture`**: turn existing code into ∗∗∗plain specs.
-- **`/regenerate`**: turn the specs into working, tested code.
+- `/capture`: turn existing code into ∗∗∗plain specs.
+- `/regenerate`: turn the specs into working, tested code.
 
 It also helps you write new specs and keep them accurate as the software evolves. It works with Claude Code, Codex, GitHub Copilot, ForgeCode, OpenCode, and any agent that reads a standard skills directory.
 
