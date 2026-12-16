@@ -15,4 +15,4 @@ This documentation will help you understand:
 
 - [regenerative software](/regenerative-software) - the approach ∗∗∗plain is built for
 - [∗∗∗plain](./guardrails/) - language guardrails for regenerative software
-- [toolkit](/toolkit) - the open-source tools that coding agents use to write ∗∗∗plain specifications and regenerate software from them
+- [toolkit](/toolkit) - the open-source toolkit that coding agents use to capture and write ∗∗∗plain specifications and regenerate software from them

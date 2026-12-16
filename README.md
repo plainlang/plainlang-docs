@@ -36,7 +36,7 @@ This command generates static content into the `build` directory and can be serv
   (`/toolkit`) and the whitepapers (`/whitepapers/...`). It is a second docs plugin instance and is
   never snapshotted. Its sidebars live in `sidebars-unversioned.ts`.
 
-The version number is the version of the ***plain language, not of plain-forge or pyro.
+The version number is the version of the ***plain language, not of rs-toolkit.
 
 **0.5** is the `current` version in `docs/` and is served at `/docs/`. Past versions are frozen in
 `versioned_docs/version-<version>/` and are served at `/docs/<version>/`; `versions.json` lists
